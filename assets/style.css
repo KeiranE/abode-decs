@@ -609,7 +609,7 @@ body:has(.work-section) .gallery-page-link[href*="facebook.com"]:hover,
   clip-path: inset(0);
 }
 @media (hover:hover) and (pointer:fine) {
-  .services-section .text-link:hover .service-link-label::after {
+  .services-section .group-card:hover .service-link-label::after {
     clip-path: inset(0);
   }
 }

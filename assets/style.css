@@ -591,6 +591,34 @@ body:has(.work-section) .gallery-page-link[href*="facebook.com"]:hover,
  font-weight:750;font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;
 }
 .services-section .group-card .text-link:focus-visible{outline:3px solid #a67c42;outline-offset:4px}
+.services-section .service-link-label {
+  position: relative;
+  display: inline-block;
+}
+.services-section .service-link-label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 3px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #0a2f4c 0 32%, transparent 32% 34%, #54758d 34% 66%, transparent 66% 68%, #b89354 68% 100%);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+.services-section .text-link:focus-visible .service-link-label::after {
+  clip-path: inset(0);
+}
+@media (hover:hover) and (pointer:fine) {
+  .services-section .text-link:hover .service-link-label::after {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .services-section .service-link-label::after {
+    transition: clip-path .36s cubic-bezier(.2,.65,.3,1);
+  }
+}
+
 @media(max-width:960px){
  .section.services-section{padding:65px 0}
  .services-section .service-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important}

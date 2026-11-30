@@ -174,15 +174,46 @@
 .conversation-icon-whatsapp{background:#25d366}
 .conversation-icon-whatsapp svg{stroke:#fff}
 
-/* Gold primary action colour across project and Facebook calls to action */
+/* Gold project action colour. */
 a.button[href="contact.html"],
 a.button[href="contact.html"]:focus-visible{background:#8a642d;border-color:#8a642d;color:#fff}
 a.button[href="contact.html"]:hover{background:#745222;border-color:#745222;color:#fff}
 
-/* Match the Our Work Facebook action to the gold primary buttons */
-a.button[href="https://www.facebook.com/Abodedecs/"]{background:#8a642d;border-color:#8a642d;color:#fff}
-a.button[href="https://www.facebook.com/Abodedecs/"]:hover,a.button[href="https://www.facebook.com/Abodedecs/"]:focus-visible{background:#745222;border-color:#745222;color:#fff}
-
+/* Facebook link beneath the project galleries. */
+.gallery-facebook-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #0a2f4c;
+  border-radius: 3px;
+  color: #0a2f4c;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.gallery-facebook-link:hover {
+  background-color: #edf4ff;
+  text-decoration: none;
+}
+.gallery-facebook-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: #0866ff;
+  color: #fff;
+}
+.gallery-facebook-icon svg {
+  align-self: end;
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
 
 /* WCAG fixes: stronger form boundaries */
 input,select,textarea{border-color:#71808a}
@@ -207,7 +238,7 @@ input,select,textarea{border-color:#71808a}
  .review-track{width:100%;transform:none!important;transition:none}
  .review-quote{flex:0 0 100%;scroll-snap-align:center}
  .review-proof{grid-column:auto;display:flex;flex-direction:column;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:8px}
- .work-section .wrap>a.button[href="https://www.facebook.com/Abodedecs/"]{display:table;margin:28px auto 0}
+ .work-section .wrap > .gallery-facebook-link{display:flex;width:fit-content;margin:28px auto 0}
 }
 @media(prefers-reduced-motion:reduce){.review-viewport{overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:auto}.review-track{width:100%;transform:none!important;transition:none}.review-quote{scroll-snap-align:center}}
 
@@ -326,11 +357,9 @@ a.button.gold:hover,.button.gold:hover,.button-gold:hover,.gold-button:hover,.bu
 .choose-section .choose-image{object-fit:cover;object-position:center;transform:none!important;image-rendering:auto;transition:none}
 .choose-section .choose-grid>a:hover .choose-image{transform:none!important}
 
-/* Muted antique-gold CTA treatment: header/hero Plan your project and Our Work Facebook link. */
+/* Muted antique-gold project CTA treatment. */
 :root{--abode-cta-gold:#aa8955;--abode-cta-gold-ink:#76582e;--abode-cta-gold-soft:rgba(170,137,85,.12);--abode-cta-gold-hover:rgba(170,137,85,.24)}
-.header .nav>a.button[href="contact.html"],
-.work-section a.button[href*="facebook.com"],
-body:has(.work-section) .gallery-page-link[href*="facebook.com"]{
+.header .nav>a.button[href="contact.html"]{
  background:var(--abode-cta-gold-soft)!important;
  color:var(--abode-cta-gold-ink)!important;
  border:1.5px solid rgba(150,113,56,.74)!important;
@@ -340,9 +369,7 @@ body:has(.work-section) .gallery-page-link[href*="facebook.com"]{
  font-weight:700;
  transition:background-color .2s ease,border-color .2s ease,color .2s ease!important;
 }
-.header .nav>a.button[href="contact.html"]:hover,
-.work-section a.button[href*="facebook.com"]:hover,
-body:has(.work-section) .gallery-page-link[href*="facebook.com"]:hover{
+.header .nav>a.button[href="contact.html"]:hover{
  background:var(--abode-cta-gold-hover)!important;
  border-color:#957344!important;
  color:#5c431f!important;
@@ -358,15 +385,12 @@ body:has(.work-section) .gallery-page-link[href*="facebook.com"]:hover{
  color:#fff5e4!important;
 }
 .header .nav>a.button[href="contact.html"]:focus-visible,
-.work-section a.button[href*="facebook.com"]:focus-visible,
 #abode-transformation-hero .abode-hero-content .actions>a.button:first-child:focus-visible{
  outline:3px solid #b58b43;outline-offset:3px;
 }
 
 /* Solid muted-gold CTAs: white text, contrasting lighter gold border. */
 .header .nav>a.button[href="contact.html"],
-.work-section a.button[href*="facebook.com"],
-body:has(.work-section) .gallery-page-link[href*="facebook.com"],
 #abode-transformation-hero .abode-hero-content .actions>a.button:first-child{
  background:#97713c!important;
  color:#fff!important;
@@ -374,8 +398,6 @@ body:has(.work-section) .gallery-page-link[href*="facebook.com"],
  box-shadow:none!important;
 }
 .header .nav>a.button[href="contact.html"]:hover,
-.work-section a.button[href*="facebook.com"]:hover,
-body:has(.work-section) .gallery-page-link[href*="facebook.com"]:hover,
 #abode-transformation-hero .abode-hero-content .actions>a.button:first-child:hover{
  background:#805e30!important;
  color:#fff!important;
@@ -384,8 +406,6 @@ body:has(.work-section) .gallery-page-link[href*="facebook.com"]:hover,
 
 /* Option 02 — brushed gold: gentle tonal depth with a champagne edge. */
 .header .nav>a.button[href="contact.html"],
-.work-section a.button[href*="facebook.com"],
-body:has(.work-section) .gallery-page-link[href*="facebook.com"],
 #abode-transformation-hero .abode-hero-content .actions>a.button:first-child{
  background:linear-gradient(120deg,#856331 0%,#b89863 52%,#97713c 100%)!important;
  border:1.5px solid #d5b57f!important;
@@ -394,8 +414,6 @@ body:has(.work-section) .gallery-page-link[href*="facebook.com"],
  transition:background .2s ease,filter .2s ease,border-color .2s ease,box-shadow .2s ease!important;
 }
 .header .nav>a.button[href="contact.html"]:hover,
-.work-section a.button[href*="facebook.com"]:hover,
-body:has(.work-section) .gallery-page-link[href*="facebook.com"]:hover,
 #abode-transformation-hero .abode-hero-content .actions>a.button:first-child:hover{
  background:linear-gradient(120deg,#97713c 0%,#c5a675 52%,#a27b43 100%)!important;
  border-color:#e1c796!important;

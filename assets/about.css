@@ -7,8 +7,8 @@
 .about-page [id] { scroll-margin-top: 105px; }
 .about-page h1,
 .about-page h2 { margin: 0 0 18px; color: inherit; }
-.about-page h1 { font-size: clamp(3rem, 6vw, 5.4rem); letter-spacing: -.045em; }
-.about-page h2 { font-size: clamp(2.25rem, 4.5vw, 4rem); letter-spacing: -.04em; }
+.about-page h1 { letter-spacing: -.045em; }
+.about-page h2 { letter-spacing: -.04em; }
 .about-page p { color: #425a68; }
 .about-page .eyebrow { margin: 0 0 12px; color: #71532c; }
 .about-page figure { margin: 0; min-width: 0; }

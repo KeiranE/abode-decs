@@ -14,19 +14,18 @@
 #project-enquiry #enquiry-selection legend { padding: 0; }
 #project-enquiry .choice-grid label { justify-content: flex-start; }
 
-/* Align the service selection card with the final contact option in the sidebar. */
-@media (min-width: 651px) {
-  .quote-app-layout:has(#enquiry-selection:not([hidden])) > :is(aside, .quote-app) {
-    align-self: stretch;
-  }
-  .quote-app-layout:has(#enquiry-selection:not([hidden])) > aside {
-    display: flex;
-    flex-direction: column;
-  }
-  .quote-app-layout:has(#enquiry-selection:not([hidden])) aside > .conversation-prompt {
-    margin-top: auto;
-  }
-  .quote-app-layout:has(#enquiry-selection:not([hidden])) aside > .conversation-actions {
-    margin-bottom: 0;
-  }
+/* Keep the sidebar at its natural height and compact the service selection card. */
+.quote-app:has(#enquiry-selection:not([hidden])) { padding-block: 16px; }
+#enquiry-selection h3 { margin-bottom: 6px; }
+#enquiry-selection p { margin: 0 0 8px; }
+#project-enquiry #enquiry-selection fieldset { margin-bottom: 8px; }
+#enquiry-selection .choice-grid { margin: 6px 0 0; gap: 6px; }
+#project-enquiry #enquiry-selection .choice-grid label {
+  margin: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+}
+.quote-app:has(#enquiry-selection:not([hidden])) .progress-track { margin: 8px 0 10px; }
+@media (min-width: 1000px) {
+  #enquiry-selection .choice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

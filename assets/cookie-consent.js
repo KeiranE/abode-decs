@@ -64,7 +64,7 @@
   const settings = document.createElement('button');
   settings.type = 'button';
   settings.className = 'cookie-settings';
-  settings.textContent = 'Cookie settings';
+  settings.textContent = 'Cookies Policy';
   const footer = document.querySelector('.footer');
   const footerNav = footer?.querySelector('nav');
   (footerNav || footer || document.body).append(settings);

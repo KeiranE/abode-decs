@@ -48,4 +48,5 @@
   text-align: left;
   text-decoration: none;
 }
+.cookie-settings:hover, .cookie-settings:focus-visible { text-decoration: underline; }
 #analytics-cookies { scroll-margin-top: 110px; }

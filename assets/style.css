@@ -407,6 +407,7 @@ a.button.gold:hover,.button.gold:hover,.button-gold:hover,.gold-button:hover,.bu
 
 /* Option 02 — brushed gold: gentle tonal depth with a champagne edge. */
 .header .nav>a.button[href="contact.html"],
+.cta .wrap > a.button[href$="#plan-your-project"],
 #abode-transformation-hero .abode-hero-content .actions>a.button:first-child{
  background:linear-gradient(120deg,#856331 0%,#b89863 52%,#97713c 100%)!important;
  border:1.5px solid #d5b57f!important;
@@ -415,6 +416,7 @@ a.button.gold:hover,.button.gold:hover,.button-gold:hover,.gold-button:hover,.bu
  transition:background .2s ease,filter .2s ease,border-color .2s ease,box-shadow .2s ease!important;
 }
 .header .nav>a.button[href="contact.html"]:hover,
+.cta .wrap > a.button[href$="#plan-your-project"]:hover,
 #abode-transformation-hero .abode-hero-content .actions>a.button:first-child:hover{
  background:linear-gradient(120deg,#97713c 0%,#c5a675 52%,#a27b43 100%)!important;
  border-color:#e1c796!important;
@@ -964,14 +966,7 @@ body:has(#abode-transformation-hero) .services-section .group-card:nth-child(5)>
 /* Service page enquiry buttons sit on a dark background. */
 .cta .wrap > a.button[href$="#plan-your-project"] {
   justify-self: center;
-  background: #d6b879;
-  border-color: #d6b879;
-  color: #082b45;
-}
-.cta .wrap > a.button[href$="#plan-your-project"]:hover {
-  background: #ead29f;
-  border-color: #ead29f;
-  color: #082b45;
+  border-radius: 3px;
 }
 @media (min-width: 651px) {
   .cta .wrap:has(> a.button[href$="#plan-your-project"]) {

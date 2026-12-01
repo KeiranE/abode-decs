@@ -1,1 +1,1 @@
-window.ABODE_CONFIG = { enquiryEndpoint: "" };
+window.ABODE_CONFIG = { enquiryEndpoint: "", analyticsMeasurementId: "" };

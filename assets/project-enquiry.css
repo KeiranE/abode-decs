@@ -13,3 +13,20 @@
 #project-enquiry #enquiry-selection fieldset { border: 0; padding: 0; }
 #project-enquiry #enquiry-selection legend { padding: 0; }
 #project-enquiry .choice-grid label { justify-content: flex-start; }
+
+/* Align the service selection card with the final contact option in the sidebar. */
+@media (min-width: 651px) {
+  .quote-app-layout:has(#enquiry-selection:not([hidden])) > :is(aside, .quote-app) {
+    align-self: stretch;
+  }
+  .quote-app-layout:has(#enquiry-selection:not([hidden])) > aside {
+    display: flex;
+    flex-direction: column;
+  }
+  .quote-app-layout:has(#enquiry-selection:not([hidden])) aside > .conversation-prompt {
+    margin-top: auto;
+  }
+  .quote-app-layout:has(#enquiry-selection:not([hidden])) aside > .conversation-actions {
+    margin-bottom: 0;
+  }
+}

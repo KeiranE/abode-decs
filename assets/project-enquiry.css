@@ -29,3 +29,10 @@
 @media (min-width: 1000px) {
   #enquiry-selection .choice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+@media (min-width: 1000px) {
+  .quote-app:has(#enquiry-selection:not([hidden])) {
+    align-self: stretch;
+    margin-bottom: 8px;
+  }
+}

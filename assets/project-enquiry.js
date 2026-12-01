@@ -49,6 +49,7 @@
       ['Work required', 'Include any relevant access restrictions'],
       ['Approximate scale', 'e.g. Three offices and a reception area'],
     ]],
+    ['other', 'Other services', [['Work required', 'Describe the work you need, including approximate quantities or dimensions if known']]],
     ['advice', 'Advice required', [['Project description', 'Briefly describe the work you are considering']]],
   ];
 

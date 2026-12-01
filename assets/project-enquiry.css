@@ -9,3 +9,7 @@
 #project-enquiry .enquiry-help { margin: 10px 0; }
 #enquiry-draft { margin-top: 12px; }
 #enquiry-draft textarea { font: inherit; }
+
+#project-enquiry #enquiry-selection fieldset { border: 0; padding: 0; }
+#project-enquiry #enquiry-selection legend { padding: 0; }
+#project-enquiry .choice-grid label { justify-content: flex-start; }

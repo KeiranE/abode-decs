@@ -117,6 +117,13 @@
   function show(panel) {
     selection.hidden = panel !== selection;
     details.hidden = panel !== details;
+    const step = panel === selection ? 0 : 1;
+    get('quote-step-label').textContent = step === 0 ? 'Step 1 of 2 · Service' : 'Step 2 of 2 · Project and contact details';
+    get('quote-progress-fill').style.width = step === 0 ? '50%' : '100%';
+    form.closest('.quote-app-layout').querySelectorAll('.quote-side span').forEach((label, index) => {
+      label.classList.toggle('current', index === step);
+      label.setAttribute('aria-current', index === step ? 'step' : 'false');
+    });
     panel.querySelector('h3').focus();
   }
 

@@ -1,0 +1,11 @@
+#project-enquiry [hidden] { display: none !important; }
+#project-enquiry fieldset { min-width: 0; margin: 0 0 14px; padding: 8px 12px 12px; border: 1px solid #b6c4ce; }
+#project-enquiry legend { padding: 0 4px; font-weight: 700; }
+#project-enquiry fieldset label { margin-top: 8px; }
+#project-enquiry .enquiry-error { display: block; margin: 4px 0; color: #a12323; font-weight: 650; }
+#project-enquiry [aria-invalid="true"] { border-color: #a12323; }
+#project-enquiry h3 { margin-top: 0; scroll-margin-top: 105px; }
+#project-enquiry .choice-grid label { cursor: pointer; }
+#project-enquiry .enquiry-help { margin: 10px 0; }
+#enquiry-draft { margin-top: 12px; }
+#enquiry-draft textarea { font: inherit; }

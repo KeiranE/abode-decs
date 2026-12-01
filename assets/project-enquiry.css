@@ -36,3 +36,7 @@
     margin-bottom: 8px;
   }
 }
+
+/* Give neighbouring controls more space without adding vertical spacing. */
+#enquiry-selection .choice-grid { column-gap: 12px; }
+#project-enquiry .quote-actions { column-gap: 16px; }

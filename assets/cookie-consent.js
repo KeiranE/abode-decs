@@ -50,9 +50,8 @@
 
   const banner = document.createElement('section');
   banner.className = 'cookie-banner';
-  banner.setAttribute('aria-labelledby', 'cookie-banner-title');
+  banner.setAttribute('aria-label', 'Cookie preferences');
   banner.innerHTML = `
-    <h2 id="cookie-banner-title" tabindex="-1">Analytics cookies</h2>
     <p>Optional Google Analytics cookies help us understand visits and enquiries. <a href="privacy.html#analytics-cookies">Cookie details</a></p>
     <div class="cookie-banner-actions">
       <button type="button" data-cookie-choice="accept">Accept</button>
@@ -72,7 +71,7 @@
   settings.addEventListener('click', () => {
     opener = settings;
     banner.hidden = false;
-    banner.querySelector('h2').focus();
+    banner.querySelector('a').focus();
   });
   banner.addEventListener('keydown', event => {
     if (event.key === 'Escape' && opener) {

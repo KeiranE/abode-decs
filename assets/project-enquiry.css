@@ -40,3 +40,20 @@
 /* Give neighbouring controls more space without adding vertical spacing. */
 #enquiry-selection .choice-grid { column-gap: 12px; }
 #project-enquiry .quote-actions { column-gap: 16px; }
+
+@media (min-width: 1000px) {
+  .quote-app:has(#enquiry-selection:not([hidden])),
+  #project-enquiry:has(#enquiry-selection:not([hidden])),
+  #enquiry-selection:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  #project-enquiry:has(#enquiry-selection:not([hidden])),
+  #enquiry-selection:not([hidden]) {
+    flex: 1;
+  }
+  #enquiry-next {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+}

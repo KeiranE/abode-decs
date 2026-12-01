@@ -55,8 +55,8 @@
     <h2 id="cookie-banner-title" tabindex="-1">Analytics cookies</h2>
     <p>With your permission, Google Analytics helps us understand which pages people visit and how they use the site. <a href="privacy.html#analytics-cookies">Read about analytics cookies</a>.</p>
     <div class="cookie-banner-actions">
-      <button type="button" data-cookie-choice="accept">Accept analytics</button>
-      <button type="button" data-cookie-choice="decline">Decline analytics</button>
+      <button type="button" data-cookie-choice="accept">Accept cookies</button>
+      <button type="button" data-cookie-choice="decline">Decline cookies</button>
     </div>`;
   const saved = readPreference();
   banner.hidden = Boolean(saved);

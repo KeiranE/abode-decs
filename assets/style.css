@@ -532,6 +532,7 @@ a.button.gold:hover,.button.gold:hover,.button-gold:hover,.gold-button:hover,.bu
  background:transparent!important;
  box-shadow:none!important;
 }
+.services-section .group-card{position:relative}
 .services-section .group-card:nth-child(n+4){grid-column:span 3}
 .services-section .group-card>img{
  display:block;
@@ -543,7 +544,7 @@ a.button.gold:hover,.button.gold:hover,.button-gold:hover,.gold-button:hover,.bu
 }
 .services-section .group-card:nth-child(n+4)>img{height:275px!important}
 .services-section .group-card .card-copy{
- background:#f5f1e8!important;
+ background:linear-gradient(#b69a6b,#b69a6b) 24px 0 / 45px 3px no-repeat #f5f1e8!important;
  color:#15344a!important;
  border:1px solid #c4b18d;
  border-top:0;
@@ -555,10 +556,6 @@ a.button.gold:hover,.button.gold:hover,.button-gold:hover,.gold-button:hover,.bu
  grid-template-rows:auto 1fr auto;
  align-content:start;
  column-gap:13px;
- position:relative;
-}
-.services-section .group-card .card-copy::before{
- content:"";position:absolute;top:0;left:25px;width:45px;height:3px;background:#b69a6b;
 }
 .services-section .group-card .symbol{
  grid-column:1;grid-row:1;
@@ -608,7 +605,8 @@ a.button.gold:hover,.button.gold:hover,.button-gold:hover,.gold-button:hover,.bu
  color:#7f6238!important;
  font-weight:750;font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;
 }
-.services-section .group-card .text-link:focus-visible{outline:3px solid #a67c42;outline-offset:4px}
+.services-section .group-card .text-link::after{content:"";position:absolute;inset:0;z-index:1}
+.services-section .group-card .text-link:focus-visible::after{outline:3px solid #a67c42;outline-offset:4px}
 .services-section .service-link-label {
   position: relative;
   display: inline-block;

@@ -177,7 +177,7 @@
     status.hidden = true;
   });
 
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
     if (details.hidden) return next();
     let firstInvalid;
@@ -211,16 +211,55 @@
     if (value('enquiry-notes')) body.push('', 'Additional information: ' + value('enquiry-notes'));
 
     const message = body.join('\r\n');
-    const uri = 'mailto:abodedecs@hotmail.com?subject=Abode%20Decs%20project%20enquiry&body=' + encodeURIComponent(message);
-    const backup = get('enquiry-draft');
-    backup.querySelector('textarea').value = message;
-    backup.hidden = false;
-    status.textContent = uri.length > 1900
-      ? 'Your enquiry is ready. Copy the details below into an email to Abode Decs.'
-      : 'Send the draft from your email app. If it does not open, copy the details below and email them to Abode Decs.';
+    const turnstileToken = form.querySelector('[name="cf-turnstile-response"]')?.value || '';
+    if (!turnstileToken) {
+      status.textContent = 'Complete the security check before sending your enquiry.';
+      status.hidden = false;
+      status.focus();
+      return;
+    }
+
+    const submitButton = form.querySelector('[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+    status.textContent = 'Sending your enquiry…';
     status.hidden = false;
-    status.focus();
-    if (uri.length <= 1900) location.href = uri;
+
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: value('enquiry-name'),
+          email: value('enquiry-email'),
+          postcode: value('enquiry-postcode'),
+          phone: value('enquiry-phone'),
+          message,
+          website: value('enquiry-website'),
+          turnstileToken,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Unable to send enquiry.');
+      status.textContent = 'Thank you. Your enquiry has been sent to Abode Decs.';
+      status.hidden = false;
+      status.focus();
+      form.reset();
+      questions.replaceChildren();
+      if (window.turnstile) window.turnstile.reset();
+      show(selection);
+    } catch (error) {
+      const backup = get('enquiry-draft');
+      backup.querySelector('textarea').value = message;
+      backup.hidden = false;
+      status.textContent = (error.message || 'Unable to send your enquiry.') + ' You can copy the details below and email them to Abode Decs.';
+      status.hidden = false;
+      status.focus();
+      if (window.turnstile) window.turnstile.reset();
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Send enquiry';
+    }
   });
 
   get('enquiry-copy').addEventListener('click', async () => {

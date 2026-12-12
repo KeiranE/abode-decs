@@ -225,6 +225,7 @@
     status.textContent = 'Sending your enquiry…';
     status.hidden = false;
 
+    let sent = false;
     try {
       const response = await fetch('/api/enquiry', {
         method: 'POST',
@@ -241,13 +242,13 @@
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'Unable to send enquiry.');
-      status.textContent = 'Thank you. Your enquiry has been sent to Abode Decs.';
+      sent = true;
+      status.textContent = 'Thank you. Your enquiry has been sent successfully to Abode Decs. We’ll respond using the contact details you provided.';
       status.hidden = false;
       status.focus();
-      form.reset();
-      questions.replaceChildren();
+      submitButton.textContent = 'Enquiry sent';
+      submitButton.disabled = true;
       if (window.turnstile) window.turnstile.reset();
-      show(selection);
     } catch (error) {
       const backup = get('enquiry-draft');
       backup.querySelector('textarea').value = message;
@@ -257,8 +258,10 @@
       status.focus();
       if (window.turnstile) window.turnstile.reset();
     } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = 'Send enquiry';
+      if (!sent) {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send enquiry';
+      }
     }
   });
 

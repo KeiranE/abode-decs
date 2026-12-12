@@ -9,7 +9,7 @@ module.exports = async function handler(req, res) {
     const { name, email, postcode, phone = '', message, website = '', turnstileToken } = body;
 
     if (website) return res.status(200).json({ ok: true });
-    if (!name || !email || !postcode || !message || !turnstileToken) {
+    if (!name || !email || !postcode || !phone || !message || !turnstileToken) {
       return res.status(400).json({ error: 'Complete all required fields and the security check.' });
     }
     if (String(message).length > 8000 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))) {

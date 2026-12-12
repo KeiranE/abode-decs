@@ -57,3 +57,8 @@
     margin-top: auto;
   }
 }
+
+
+@media (max-width: 700px) {
+  .quote-app .contact-fields { grid-template-columns: 1fr; }
+}

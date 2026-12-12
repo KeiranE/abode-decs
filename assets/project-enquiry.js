@@ -112,7 +112,7 @@
     field('enquiry-postcode', 'Property postcode', 'e.g. LE2 6AA', { autocomplete: 'postal-code' }),
     field('enquiry-name', 'Full name', '', { autocomplete: 'name' }),
     field('enquiry-email', 'Email address', '', { type: 'email', autocomplete: 'email' }),
-    field('enquiry-phone', 'Phone number (optional)', '', { type: 'tel', autocomplete: 'tel', required: false }),
+    field('enquiry-phone', 'Phone number', '', { type: 'tel', autocomplete: 'tel' }),
   );
 
   function show(panel) {
@@ -185,6 +185,7 @@
       'enquiry-postcode': 'Enter the property postcode.',
       'enquiry-name': 'Enter your full name.',
       'enquiry-email': 'Enter your email address.',
+      'enquiry-phone': 'Enter your phone number.',
     };
     for (const input of details.querySelectorAll('[required]')) {
       let message = '';
@@ -203,7 +204,7 @@
       'Email: ' + value('enquiry-email'),
       'Property postcode: ' + value('enquiry-postcode'),
     ];
-    if (value('enquiry-phone')) body.push('Phone: ' + value('enquiry-phone'));
+    body.push('Phone: ' + value('enquiry-phone'));
     for (const [key, name, fields] of selectedServices()) {
       body.push('', name);
       fields.forEach(([label], index) => body.push(label + ': ' + value(key + '-' + index)));

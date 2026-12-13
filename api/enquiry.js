@@ -1,4 +1,14 @@
 const RECIPIENT = 'abodedecs@hotmail.com';
+const DEFAULT_FROM = 'Abode Decs <website@abodedecs.com>';
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -15,7 +25,7 @@ module.exports = async function handler(req, res) {
     if (String(message).length > 8000 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))) {
       return res.status(400).json({ error: 'Check the enquiry details and try again.' });
     }
-    if (!process.env.TURNSTILE_SECRET_KEY) {
+    if (!process.env.TURNSTILE_SECRET_KEY || !process.env.RESEND_API_KEY) {
       return res.status(503).json({ error: 'The enquiry service is not configured yet.' });
     }
 
@@ -35,29 +45,40 @@ module.exports = async function handler(req, res) {
       return res.status(403).json({ error: 'The security check was unsuccessful. Please try again.' });
     }
 
-    const emailResponse = await fetch('https://formsubmit.co/ajax/' + RECIPIENT, {
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safePostcode = escapeHtml(postcode);
+    const safePhone = escapeHtml(phone);
+    const safeMessage = escapeHtml(message).replace(/\r?\n/g, '<br>');
+
+    const emailResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
         'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Origin: 'https://www.abodedecs.com',
-        Referer: 'https://www.abodedecs.com/contact.html',
       },
       body: JSON.stringify({
-        _subject: 'Abode Decs project enquiry',
-        _template: 'table',
-        _captcha: 'false',
-        name: String(name),
-        email: String(email),
-        postcode: String(postcode),
-        phone: String(phone),
-        enquiry: String(message),
+        from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
+        to: [RECIPIENT],
+        reply_to: String(email),
+        subject: `Abode Decs website enquiry - ${String(name)}`,
+        text: String(message),
+        html: `
+          <h2>New Abode Decs website enquiry</h2>
+          <p><strong>Name:</strong> ${safeName}</p>
+          <p><strong>Email:</strong> ${safeEmail}</p>
+          <p><strong>Phone:</strong> ${safePhone}</p>
+          <p><strong>Property postcode:</strong> ${safePostcode}</p>
+          <hr>
+          <p>${safeMessage}</p>
+        `,
       }),
     });
-    const emailResult = await emailResponse.json().catch(() => ({}));
-    if (!emailResponse.ok || emailResult.success === 'false' || emailResult.success === false) {
+
+    if (!emailResponse.ok) {
       return res.status(502).json({ error: 'The email service could not send the enquiry. Please try again.' });
     }
+
     return res.status(200).json({ ok: true });
   } catch {
     return res.status(500).json({ error: 'Unable to send the enquiry right now.' });

@@ -34,7 +34,7 @@
 .review-carousel .review-navigation{position:absolute;right:14px;bottom:14px;z-index:4;display:flex;justify-content:flex-end;align-items:center;gap:7px;margin:0}
 .review-carousel .review-nav-button{width:32px;height:32px;min-width:32px;min-height:32px;font-size:1.05rem;background:#faf9f6}
 @media(max-width:650px){.review-carousel .review-navigation{display:flex;right:10px;bottom:10px}.review-carousel .review-nav-button{width:30px;height:30px;min-width:30px;min-height:30px}.review-carousel .review-quote footer{padding-right:78px;min-height:32px}.review-carousel .review-slide-stars{top:12px;bottom:auto;right:12px}}
-</style><link rel="stylesheet" href="assets/cookie-consent.css?v=1"><script src="assets/cookie-consent.js?v=1" defer></script><link rel="stylesheet" href="assets/project-enquiry.css?v=2"><script src="assets/project-enquiry.js?v=2" defer></script><style>
+</style><link rel="stylesheet" href="assets/cookie-consent.css?v=1"><script src="assets/cookie-consent.js?v=1" defer></script><link rel="stylesheet" href="assets/project-enquiry.css?v=4"><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script src="assets/project-enquiry.js?v=6" defer></script><style>
 #plan-your-project{scroll-margin-top:100px}
 @media(min-width:961px){
   #services .service-groups{grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -61,17 +61,17 @@
       <fieldset><legend>Contact details</legend><div id="enquiry-contact" class="contact-fields"></div></fieldset>
       <label for="enquiry-notes">Additional project information (optional)</label>
       <textarea id="enquiry-notes" rows="2" maxlength="500" placeholder="e.g. Access restrictions or preferred dates"></textarea>
-      <p class="enquiry-help">Select “Open email draft”, then send the message from your email app. <a href="privacy.html">Privacy information</a></p>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGJRt3dTADW-CrF7" data-theme="light"></div><input type="text" id="enquiry-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><p class="enquiry-help">Your enquiry is protected by Cloudflare Turnstile and sent securely to Abode Decs. <a href="privacy.html">Privacy information</a></p>
       <div class="quote-actions">
         <button id="enquiry-back" type="button" class="button secondary">Back</button>
-        <button type="submit" class="button">Open email draft</button>
+        <button type="submit" class="button">Send enquiry</button>
       </div>
       <p id="enquiry-status" role="status" tabindex="-1" hidden></p>
       <div id="enquiry-draft" hidden>
         <label for="enquiry-draft-text">Enquiry details</label>
         <textarea id="enquiry-draft-text" rows="5" readonly></textarea>
         <button id="enquiry-copy" type="button" class="button secondary">Copy enquiry details</button>
-        <a href="mailto:abodedecs@hotmail.com">Email Abode Decs</a>
+        <a href="mailto:abodedecs@hotmail.com">Email Abode Decs instead</a>
       </div>
     </section>
   </form>

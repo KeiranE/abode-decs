@@ -37,7 +37,12 @@ module.exports = async function handler(req, res) {
 
     const emailResponse = await fetch('https://formsubmit.co/ajax/' + RECIPIENT, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Origin: 'https://www.abodedecs.com',
+        Referer: 'https://www.abodedecs.com/contact.html',
+      },
       body: JSON.stringify({
         _subject: 'Abode Decs project enquiry',
         _template: 'table',
